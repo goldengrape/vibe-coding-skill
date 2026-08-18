@@ -2,6 +2,7 @@
 
 .gitignore
 BEGINNER_GUIDE.md
+CORE.md
 EXPLAINER.md
 GITHUB_COPY.md
 LICENSE
@@ -10,6 +11,7 @@ REFERENCES.md
 SKILL.md
 checklists/add_coupling_retry.md
 checklists/doc_update.md
+checklists/frontend_ui_design.md
 checklists/git_workflow.md
 checklists/ockham_razor.md
 checklists/okf_compile.md
