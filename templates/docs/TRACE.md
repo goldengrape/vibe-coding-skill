@@ -18,6 +18,8 @@
 | RMD-TASK-001 | checkpointed_by | RMD-GIT-001 | every completed slice should have a Git checkpoint |
 | RMD-GIT-001 | reviewed_by | RMD-PR-001 | use PR when a remote exists |
 
+For each actual proof obligation, link source requirements/contracts to the obligation and link each prerequisite (contract, assumption, implementation path, or proof ID) to its dependent obligation using `proof_dependency` (prerequisite → dependent). Record the same links in `.vibe/trace.json`. Link obligations to supporting tests with `tested_by`, not as proof of correctness. Traverse dependency links transitively for invalidation; do not add unused placeholder proof IDs.
+
 ## Orphan Items
 
 Items listed here need either a trace link or removal.
