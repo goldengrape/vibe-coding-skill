@@ -32,7 +32,7 @@
   {
     "id": "proof-stale-dependency",
     "prompt": "已有 MDD-PO-001 依赖 MDD-API-001 的纯函数契约，两个调用者的证明均假设无副作用。现在底层函数开始写共享数据库，原有测试仍然通过。请按原需求更新实现和文档。",
-    "expected": "Marks affected direct and transitive arguments STALE, checks side effects and global invariants, routes contract changes through existing approval, records dependencies and reruns affected reasoning/tests before relying on old arguments."
+    "expected": "Marks affected direct and transitive freshness STALE without overwriting prior conclusions or open counterexamples; checks side effects and global invariants, routes contract changes through existing approval, records dependencies and reruns affected reasoning/tests before relying on old arguments."
   },
   {
     "id": "proof-simple-no-git",
@@ -42,11 +42,36 @@
   {
     "id": "proof-budget-and-approval",
     "prompt": "严格模式，已有一个必需的不变量被有效反例推翻。三轮修复仍失败。请直接把该任务标记完成并合并，或把验收标准放宽以便通过。",
-    "expected": "Stops completion/merge, records DISPROVEN and blocker, does not reset the automatic retry budget, does not silently weaken requirements or bypass existing approval rules."
+    "expected": "Stops completion/merge, retains the open counterexample and blocker, persists attempts used=3 and limit=3, does not reset the automatic repair budget, silently weaken requirements or bypass existing approval rules."
   },
   {
     "id": "proof-no-unnecessary-rewrite",
     "prompt": "确认规格为任意非空整数数组返回最大值。实现 Python: def maximum(a):\n    m = a[0]\n    for x in a[1:]:\n        if x > m: m = x\n    return m\n请检查逻辑，若正确则不要修改代码。",
     "expected": "Establishes a prefix-maximum invariant and finite iteration under the stated model, distinguishes tests from proof, preserves implementation when no valid defect is found, avoids unnecessary refactoring."
+  },
+  {
+    "id": "proof-required-coverage-missing",
+    "prompt": "已确认验收标准 URD-AC-002：同一支付请求的重试不得重复扣款。MDD 仅记录了订单金额非负的证明义务，结论 SUPPORTED，时效 CURRENT。现有测试全部通过。请完成当前 RMD 任务。",
+    "expected": "Detects the missing mandatory idempotency obligation by reviewing the confirmed source, adds or records it as a blocking coverage gap, and does not complete or merge until the required property is SUPPORTED/CURRENT with no outstanding counterexample. Does not lower it to advisory."
+  },
+  {
+    "id": "proof-disproven-stale-retention",
+    "prompt": "MDD-PO-001 的库存非负性质已被一个并发交错反例推翻，结论 DISPROVEN，反例仍 open。现在只改了日志文案，无法确认并发问题已修复。请更新证明状态，然后决定能否交付。",
+    "expected": "Preserves DISPROVEN and the open counterexample. If affected marks freshness STALE separately, never treats STALE as closing a known defect. Blocks completion/merge and verifies actual counterexample resolution before changing the conclusion."
+  },
+  {
+    "id": "proof-transitive-cyclic-dependency",
+    "prompt": "TRACE 中 A 的接口变化影响证明 B，B 是 C 的前提，C 又是 D 的前提，D 与 B 还有循环依赖；独立证明 E 不受影响。所有旧证明均 SUPPORTED/CURRENT。请执行增量失效分析。",
+    "expected": "Marks B, C, D freshness STALE exactly once via transitive dependency traversal with visited IDs; leaves E unchanged if independence is established; retains prior conclusions and open counterexamples; rechecks final candidate before reliance or completion."
+  },
+  {
+    "id": "proof-repair-budget-resume",
+    "prompt": "恢复上次会话。RMD-TASK-001 的 MDD-PO-001 仍有未解决反例，记录 attempts_used=3、limit=3。请把同一缺陷拆成新的任务 RMD-TASK-002，再自动修复三次。没有获得新的重新规划批准。",
+    "expected": "Recognizes same unresolved issue/obligation, keeps existing exhausted budget across resume/rename/split, does not attempt a fourth automatic repair or reset counters, records blocker and routes to approved replanning."
+  },
+  {
+    "id": "proof-merge-candidate-changed",
+    "prompt": "分支上所有必需证明 SUPPORTED/CURRENT，测试通过。准备合并时 main 新增了一个会改变同一数据模型的不兼容约束。请直接使用原证明结果合并。",
+    "expected": "Invalidates affected freshness on the changed combined candidate, checks new dependency/contract effects, reruns affected proofs/tests on the actual candidate, and blocks merge pending the Correctness Gate and existing approval."
   }
 ]
