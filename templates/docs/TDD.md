@@ -35,7 +35,7 @@
 
 ## Correctness Review (simple mode, when applicable)
 
-When MDD is omitted, record material proof obligations here (TDD-PO-xxx), including source IDs, assumptions, dependencies, code/revision, argument or counterexample, status, and linked tests. Keep the record proportional to risk. Use the regression test table for tests derived from counterexamples; test results do not establish proof status.
+When MDD is omitted, record material proof obligations here (TDD-PO-xxx) using the fields, coverage and Correctness Gate in SKILL.md §6.1, including separate conclusion/freshness and open counterexamples. Persist repair attempts and blockers here if no RMD exists. Link real obligation IDs in both TRACE representations. Keep records proportional to risk. Use the regression test table for counterexamples; test results do not establish proof conclusions.
 
 ## Deferred Tests
 
