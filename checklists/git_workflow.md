@@ -14,6 +14,7 @@ Use this checklist after each RMD task or small implementation slice.
 
 - [ ] Code changes match one task only.
 - [ ] Relevant docs and OKF concept pages are updated.
+- [ ] Affected material correctness obligations were reviewed; stale arguments were rechecked, valid counterexamples repaired or recorded as blockers, and test evidence kept separate.
 - [ ] Tests/checks were run, or failure is recorded.
 - [ ] `git status` and `git diff` were reviewed.
 - [ ] Commit message includes the RMD task ID.
@@ -28,6 +29,7 @@ Use this checklist after each RMD task or small implementation slice.
 ## Before merge
 
 - [ ] Tests/checks pass.
+- [ ] No mandatory property is disproven or material proof gap blocks safe delivery.
 - [ ] User approved merge, or repository rules allow auto-merge.
 - [ ] Merge style is recorded in RMD.
 - [ ] Feature branch can be deleted after merge.
