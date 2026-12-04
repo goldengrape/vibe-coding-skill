@@ -103,7 +103,7 @@ Stop the current action and route the issue back to the right document when any 
 | The user asks to code before URD has a user, task, scope, and success criterion | explain the missing decision and ask one concrete question, or create a labeled assumption if it does not block the next step |
 | ADD remains coupled after 3 structural retries | create an Accepted Coupling record with risks and guard tests before implementation |
 | A test has no oracle | update TDD before writing implementation code |
-| The Correctness Gate (§6.1) fails or its repair budget is exhausted | stop task completion/merge; repair within scope and budget or record the blocker and route to the relevant specification or design |
+| The Correctness Gate (§6.1) fails or an unresolved issue exhausts its repair budget | stop task completion/merge; repair within scope and budget or record the blocker and route to the relevant specification or design |
 | MDD lacks an interface contract for a public API | update MDD before writing that API |
 | OKF contradicts docs | write `okf/issues/PROB-xxxx.md`, then fix `docs/` first |
 | Git working tree contains unrelated changes | show `git status`, avoid committing unrelated files, and ask before touching them |
@@ -375,7 +375,7 @@ Scale depth to document strength and risk:
 
 **Correctness Gate (single source for task completion and merge):** Check relevant source coverage and final-candidate freshness. All affected required obligations must be SUPPORTED/CURRENT with no outstanding counterexamples, and no material proof gap or known requirement violation may remain. Missing obligations, unverified material assumptions, and stale dependencies block the gate. Record non-blocking advisory gaps and assumptions; do not misclassify mandatory properties as advisory. Recheck the combined candidate at integration/merge when the base or dependencies change. Preserve existing approval, test, and Git rules. A blocked slice may be recorded as WIP under existing approval rules, not as completed.
 
-**Bounded repair:** Before each automatic repair round, consume one of three attempts by default, with a finite resource budget per round. Persist the issue/obligation IDs, attempts used, limit, and blocker in the existing RMD task record (TDD in simple mode). Resume the same budget after interruption, renaming, splitting, or handoff for the same unresolved issue; do not reset it by creating a related task. Only explicit approved replanning may extend it. On exhaustion or inability to proceed within scope, STOP and route the blocker to the appropriate specification or design.
+**Bounded repair:** Before each automatic repair round, persist and consume one of three attempts by default; set and record a finite time, tool-call, or other enforceable resource budget for that round. Persist the issue/obligation IDs, attempts used, limit, resource budget, and blocker in the existing RMD task record (TDD in simple mode). Resume the same budget after interruption, renaming, splitting, or handoff for the same unresolved issue; do not reset it by creating a related task. Only explicit approved replanning may extend it. If the issue remains unresolved when the budget is exhausted or cannot be addressed within scope, STOP and route the blocker to the appropriate specification or design.
 
 Apply Ockham's razor: the objective is better code, not more proof documents.
 
@@ -737,7 +737,7 @@ Rules:
 - Include contract tests for public interfaces.
 - Include negative tests for invalid inputs, permission failures, and boundary cases.
 - For strict projects, include security/privacy failure cases.
-- Tests must name their oracle: what exact result proves correctness.
+- Tests must name their oracle: what exact observable result determines whether that test passes. A passing test does not establish a general correctness proof.
 
 ### mode: plan_rmd
 
