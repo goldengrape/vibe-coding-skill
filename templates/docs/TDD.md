@@ -33,6 +33,10 @@
 | --- | --- | --- | --- |
 | TDD-TEST-004 | ADD-COUP-001 |  |  |
 
+## Correctness Review (simple mode, when applicable)
+
+When MDD is omitted, record material proof obligations here (TDD-PO-xxx) using the fields, coverage and Correctness Gate in SKILL.md §6.1, including separate conclusion/freshness and open counterexamples. Persist repair attempts and blockers here if no RMD exists. Link real obligation IDs in both TRACE representations. Keep records proportional to risk. Use the regression test table for counterexamples; test results do not establish proof conclusions.
+
 ## Deferred Tests
 
 | ID | Reason Deferred | Risk | Revisit Trigger |

@@ -33,7 +33,11 @@ Beginner name: Build Path.
 
 | ID | Task | Depends On | Inputs | Outputs | Test / Check Command | Branch | Done When |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| RMD-TASK-001 |  |  | URD/ADD/MDD/TDD IDs |  | `uv run pytest` | `feat/rmd-task-001-short-name` | tests pass / docs updated / commit created |
+| RMD-TASK-001 |  |  | URD/ADD/MDD/TDD IDs |  | `uv run pytest` | `feat/rmd-task-001-short-name` | tests pass / correctness gate passes / docs updated / commit created |
+
+## Correctness Review (for non-trivial tasks)
+
+Record affected proof IDs, source coverage, final-candidate review result, unresolved gaps, and repair/test results per task. Persist repair issue/obligation IDs, attempts used, limit, per-round resource budget, and blocker; resume the same budget across sessions or related tasks. Use the Correctness Gate in SKILL.md §6.1 before completion or merge.
 
 ## 🔴 Git Checkpoints
 
@@ -60,7 +64,7 @@ git push -u origin feat/rmd-task-001-short-name
 gh pr create --fill
 ```
 
-Merge only after tests/checks pass and user or repository rules approve. Do not push or merge from a dirty working tree.
+Merge only after tests/checks and the Correctness Gate (SKILL.md §6.1) pass and user or repository rules approve. Do not push or merge from a dirty working tree.
 
 ## 🛑 Stop Conditions
 
@@ -73,6 +77,7 @@ Merge only after tests/checks pass and user or repository rules approve. Do not 
 | RMD-STOP-005 | tests/checks fail before commit or merge | fix or route back to MDD/TDD |
 | RMD-STOP-006 | secret or local-only file appears in git diff | remove from git and update `.gitignore` |
 | RMD-STOP-007 | first push, merge, deletion, or overwrite is needed | stop for explicit approval |
+| RMD-STOP-008 | Correctness Gate fails or unresolved issue exhausts repair budget | stop completion/merge; follow SKILL.md §6.1 |
 
 ## Rollback Points
 
@@ -91,6 +96,7 @@ Merge only after tests/checks pass and user or repository rules approve. Do not 
 - [ ] Python projects use `uv` unless a reason is recorded.
 - [ ] Interface stubs and failing tests come before implementation where practical.
 - [ ] Every task has a test/check command.
+- [ ] Each completed task passes the Correctness Gate (SKILL.md §6.1).
 - [ ] Every completed task has a Git checkpoint or a recorded reason for skipping it.
 - [ ] PR and merge status are recorded for remote repositories.
 - [ ] Stop conditions route back to the correct document.

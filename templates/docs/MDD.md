@@ -33,6 +33,13 @@
 | --- | --- | --- | --- | --- |
 | MDD-API-001 |  |  |  |  |
 
+## Material Proof Obligations (when applicable)
+
+| ID | Claim / Source IDs | Required / Advisory | Assumptions / Dependencies | Code / Reviewed Revision | Argument | Open Counterexamples | Conclusion | Freshness | Related Tests |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+
+Create a row only for a real obligation, assign an MDD-PO ID, and add its source/dependency links to both TRACE representations. Review source coverage and record exclusions. Follow SKILL.md §6.1 for conclusions, freshness and counterexample retention.
+
 ## Data Structures
 
 | ID | Used By | Shape / Fields | Mutability | Access Pattern | DOD Justification |

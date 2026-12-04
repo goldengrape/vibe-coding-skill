@@ -103,6 +103,7 @@ Stop the current action and route the issue back to the right document when any 
 | The user asks to code before URD has a user, task, scope, and success criterion | explain the missing decision and ask one concrete question, or create a labeled assumption if it does not block the next step |
 | ADD remains coupled after 3 structural retries | create an Accepted Coupling record with risks and guard tests before implementation |
 | A test has no oracle | update TDD before writing implementation code |
+| The Correctness Gate (§6.1) fails or an unresolved issue exhausts its repair budget | stop task completion/merge; repair within scope and budget or record the blocker and route to the relevant specification or design |
 | MDD lacks an interface contract for a public API | update MDD before writing that API |
 | OKF contradicts docs | write `okf/issues/PROB-xxxx.md`, then fix `docs/` first |
 | Git working tree contains unrelated changes | show `git status`, avoid committing unrelated files, and ask before touching them |
@@ -135,6 +136,7 @@ Do not do these things when this skill is active:
 8. Do not regenerate every document when a local update is enough.
 9. Do not create IDs that are never referenced by TRACE or OKF.
 10. Do not claim tests passed unless the exact command ran successfully; if not run, say so.
+11. Do not claim a correctness argument is supported merely because tests pass, or silently retain stale proof status.
 
 ### 1. Start with a plain-language explanation when needed
 
@@ -200,6 +202,7 @@ Do not write content unless it directly helps one of these tasks:
 - reduce coupling
 - define a module, interface, or contract
 - define a test oracle
+- establish or maintain a material correctness argument
 - order development tasks
 - help an AI retrieve the correct context later
 
@@ -351,6 +354,31 @@ uv sync
 
 The exact dependencies must come from MDD/TDD needs. Do not add frameworks speculatively.
 
+### 6.1 Proof-guided implementation
+
+For each non-trivial implementation slice, including simple projects without RMD and projects without Git, use informal correctness proofs to improve the code.
+
+1. Before coding, derive material proof obligations from confirmed URD requirements, acceptance criteria, and MDD contracts (URD/TDD in simple mode). Cover applicable pre/postconditions, invariants, failure behavior, and termination/progress. Classify each obligation as required or advisory before implementation. Required obligations include properties necessary for confirmed acceptance criteria, core contracts, security, integrity, and other material risks. Review source coverage, including new obligations discovered during implementation; record why any relevant property is excluded. Do not downgrade or defer a required property to pass the gate without the applicable user-approved specification/design change.
+2. After implementation, construct a concise logical argument from actual code for each affected obligation. Cover relevant branches, boundaries, failure paths, state changes, and module interactions. Use direct reasoning, cases, induction, loop invariants, or compositional reasoning as appropriate. Check caller/callee contract compatibility and global invariants at integration and release.
+3. Actively seek counterexamples, including concurrency, retries, and partial failures where relevant. Passing tests or absence of discovered counterexamples alone is not a proof.
+4. If a valid counterexample is found, identify the violated contract and root cause; add a regression test with an explicit oracle where practical; repair within approved task scope; repeat affected proofs and tests. Route design or requirement changes through existing checkpoints. Never weaken a confirmed requirement to pass verification.
+5. Record material obligations with claim/source IDs, required/advisory classification, assumptions, code locations, reviewed revision or diff identity, dependency links, argument, unresolved counterexamples, conclusion, freshness, and related tests. Use MDD (or TDD in simple mode) for obligations and arguments, TDD for tests, RMD for task results, and both TRACE representations for dependencies. Do not duplicate records in OKF.
+6. When code, contracts, assumptions, environment, or dependent proof conclusions change, follow TRACE dependency links transitively until no further affected obligations are found (track visited IDs to handle cycles). Mark freshness STALE without overwriting conclusions or counterexamples. Broaden review if impact is uncertain. Re-review against the final candidate diff/revision before delivery, including changes from repairs. Do not close an outstanding counterexample until its trigger is shown impossible under the unchanged specification or the repaired behavior is verified.
+
+Conclusion: SUPPORTED (complete informal argument under justified assumptions in the stated model), CONDITIONAL (material assumptions remain unverified), DISPROVEN (valid counterexample), UNPROVEN (incomplete argument), UNSPECIFIED (missing specification), NOT_REVIEWED. Freshness is independent: CURRENT or STALE. Initially use NOT_REVIEWED/STALE. An outstanding counterexample remains open across edits until verified resolved. Test results are separate evidence. Do not claim machine-checked verification.
+
+Scale depth to document strength and risk:
+
+- Simple: brief argument and counterexample check; no mandatory new document.
+- Standard: trace material obligations for core contracts and module interactions.
+- Strict: explicit system invariants, detailed failure/concurrency/security analysis where applicable, and independent adversarial review when available.
+
+**Correctness Gate (single source for task completion and merge):** Check relevant source coverage and final-candidate freshness. All affected required obligations must be SUPPORTED/CURRENT with no outstanding counterexamples, and no material proof gap or known requirement violation may remain. Missing obligations, unverified material assumptions, and stale dependencies block the gate. Record non-blocking advisory gaps and assumptions; do not misclassify mandatory properties as advisory. Recheck the combined candidate at integration/merge when the base or dependencies change. Preserve existing approval, test, and Git rules. A blocked slice may be recorded as WIP under existing approval rules, not as completed.
+
+**Bounded repair:** Before each automatic repair round, persist and consume one of three attempts by default; set and record a finite time, tool-call, or other enforceable resource budget for that round. Persist the issue/obligation IDs, attempts used, limit, resource budget, and blocker in the existing RMD task record (TDD in simple mode). Resume the same budget after interruption, renaming, splitting, or handoff for the same unresolved issue; do not reset it by creating a related task. Only explicit approved replanning may extend it. If the issue remains unresolved when the budget is exhausted or cannot be addressed within scope, STOP and route the blocker to the appropriate specification or design.
+
+Apply Ockham's razor: the objective is better code, not more proof documents.
+
 ### 7. Use Git Checkpoints in the Build Path
 
 Every RMD implementation slice must end with a Git checkpoint unless the user explicitly disables git. First remote push and first merge are 🔴 CHECKPOINT moments.
@@ -362,12 +390,12 @@ A checkpoint means:
 2. Create a short feature branch for one RMD task or one small slice.
 3. Implement only that slice.
 4. Update affected docs and OKF.
-5. Run relevant tests and checks.
+5. Review affected correctness obligations, repair verified defects within scope, and run relevant tests and checks.
 6. Review git diff and git status.
 7. Commit with a clear message linked to RMD/URD/TDD IDs.
 8. Push the branch if a remote exists.
 9. Open a pull request.
-10. Merge only after tests pass and the user approves, or after the repo's configured review rules pass.
+10. Merge only after tests and the Correctness Gate (§6.1) pass, and the user approves or the repo's configured review rules pass.
 ```
 
 For beginners, explain it this way:
@@ -380,7 +408,7 @@ We do this after each small slice so mistakes are easier to find and undo.
 Git safety rules:
 
 - Never commit secrets, API keys, passwords, tokens, `.env`, `.venv`, local databases, caches, or build artifacts.
-- Never merge directly to `main` while tests are failing.
+- Never merge while tests fail or the Correctness Gate (§6.1) fails.
 - Never push or merge if the user asked for a local-only project.
 - Ask for explicit permission before the first push or merge in a real remote repository.
 - If there is no GitHub remote, still create local commits and record `PR skipped: no remote` in RMD.
@@ -407,7 +435,7 @@ Merge policy:
 
 ```text
 - Prefer squash merge for beginner projects to keep history readable.
-- Merge only after checks pass.
+- Merge only after checks and the Correctness Gate (§6.1) pass.
 - Delete merged feature branches when safe.
 - After merge, update local main and continue with the next RMD task.
 ```
@@ -432,6 +460,8 @@ ADD-COUP-001
 MDD-MOD-001
 MDD-API-001
 MDD-DATA-001
+MDD-PO-001
+TDD-PO-001
 TDD-TEST-001
 RMD-TASK-001
 RMD-GIT-001
@@ -607,10 +637,10 @@ Outputs:
 Rules:
 
 - Work on one task branch at a time.
-- Commit only after tests/checks and doc updates are complete, unless making an explicit WIP commit requested by the user.
+- Commit completed slices only after tests/checks, the Correctness Gate (§6.1), and doc updates pass; otherwise make only an explicit WIP commit requested by the user.
 - Commit messages should include the RMD task ID.
-- PR description should include: what changed, how tested, affected docs, known risks.
-- Merge only after tests pass and the user or repo rules approve at a 🔴 CHECKPOINT.
+- PR description should include: what changed, how tested, affected docs, correctness review status and known risks.
+- Merge only after tests and the Correctness Gate (§6.1) pass and the user or repo rules approve at a 🔴 CHECKPOINT.
 - If push/PR/merge is not possible, record the reason and keep the local commit.
 
 ### mode: discover_urd
@@ -681,6 +711,7 @@ Rules:
 
 - Each module must have a narrow responsibility.
 - Each public interface needs inputs, outputs, preconditions, postconditions, invariants, and side effects.
+- Derive material proof obligations from these contracts and link them to source IDs and relevant tests.
 - Default to pure functions and immutable data where practical.
 - Use data-oriented design only where access patterns or performance constraints justify it.
 - Do not repeat URD prose; cite requirement IDs.
@@ -706,7 +737,7 @@ Rules:
 - Include contract tests for public interfaces.
 - Include negative tests for invalid inputs, permission failures, and boundary cases.
 - For strict projects, include security/privacy failure cases.
-- Tests must name their oracle: what exact result proves correctness.
+- Tests must name their oracle: what exact observable result determines whether that test passes. A passing test does not establish a general correctness proof.
 
 ### mode: plan_rmd
 
@@ -725,9 +756,10 @@ Rules:
 
 - Order tasks by dependency and risk.
 - Prefer interface stubs and failing tests before implementation.
-- Add 🛑 STOP conditions for unresolved requirements, coupling violations, missing contracts, unsafe Git actions, and missing test oracles.
+- Add 🛑 STOP conditions for unresolved requirements, coupling violations, missing contracts, unsafe Git actions, missing test oracles, and failure of the Correctness Gate (§6.1).
 - Add rollback points after interface design, test creation, and each completed module.
 - Each RMD task must include a Git checkpoint: branch name, commit point, PR status, merge status, and test command.
+- For non-trivial tasks, identify affected proof obligations and review them before task completion.
 - If the user is working without a remote, mark PR and merge as local-only or skipped with reason.
 
 ### mode: compile_okf
@@ -786,7 +818,7 @@ Update process:
 ```text
 1. Identify the source item changed by the user.
 2. Locate downstream items through TRACE.
-3. Update the smallest necessary set of documents.
+3. Update the smallest necessary set of documents; propagate freshness invalidation through direct and transitive dependencies and schedule re-verification (§6.1).
 4. Update trace records.
 5. Update or regenerate affected OKF concept pages.
 6. Add an entry to CHANGELOG.
