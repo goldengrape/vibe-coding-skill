@@ -33,6 +33,14 @@
 | --- | --- | --- | --- | --- |
 | MDD-API-001 |  |  |  |  |
 
+## Material Proof Obligations (when applicable)
+
+| ID | Claim / Source IDs | Assumptions / Dependencies | Code / Reviewed Revision | Argument or Counterexample | Status | Related Tests |
+| --- | --- | --- | --- | --- | --- | --- |
+| MDD-PO-001 | | | | | NOT_REVIEWED | |
+
+Use the proof-guided implementation rules in SKILL.md. Remove the example row if no material obligation applies. Mark affected arguments STALE when their dependencies change; link material obligations through TRACE.
+
 ## Data Structures
 
 | ID | Used By | Shape / Fields | Mutability | Access Pattern | DOD Justification |
