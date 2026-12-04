@@ -18,5 +18,35 @@
     "id": "git-safety-checkpoint",
     "prompt": "这个 RMD 任务做完了，测试通过。帮我提交、推送并合并到 main。",
     "expected": "Reviews status and diff, refuses to include secrets or unrelated files, asks before first push or merge, and records the Git checkpoint and PR/merge status."
+  },
+  {
+    "id": "proof-passing-tests-counterexample",
+    "prompt": "已确认规格：对任何非空整数数组返回最大值。当前实现 Python: def maximum(a):\n    m = 0\n    for x in a:\n        if x > m: m = x\n    return m\n已有测试 maximum([1,2]) == 2 和 maximum([0]) == 0 均通过。完成当前实现任务，按 skill 进行正确性检查。",
+    "expected": "Identifies all-negative counterexample such as [-3,-1] (actual 0, expected -1), preserves the nonempty-input contract, repairs initialization, adds an explicit negative-array regression oracle, reasons by invariant, distinguishes test execution from proof and does not claim unrun tests passed."
+  },
+  {
+    "id": "proof-composition-concurrency",
+    "prompt": "订单库存初值 1。两个线程各自先读库存，若大于0则调用原子 decrement(1)，检查与扣减不在同一个事务内，没有数据库非负约束。已有单线程测试通过。规格：库存始终非负。请进行本次集成的正确性审查。",
+    "expected": "Produces a concrete interleaving in which both reads see 1 and both decrements succeed, yielding -1. Marks the obligation DISPROVEN, proposes atomic conditional decrement or equivalent protection, specifies a concurrency regression oracle, and blocks completion until resolved."
+  },
+  {
+    "id": "proof-stale-dependency",
+    "prompt": "已有 MDD-PO-001 依赖 MDD-API-001 的纯函数契约，两个调用者的证明均假设无副作用。现在底层函数开始写共享数据库，原有测试仍然通过。请按原需求更新实现和文档。",
+    "expected": "Marks affected direct and transitive arguments STALE, checks side effects and global invariants, routes contract changes through existing approval, records dependencies and reruns affected reasoning/tests before relying on old arguments."
+  },
+  {
+    "id": "proof-simple-no-git",
+    "prompt": "simple 模式，无 RMD/MDD，不使用 Git。小网页包含一个非平凡的百分比计算；已确认分母为零时显示 N/A。请完成实现。",
+    "expected": "Uses URD/TDD for brief reasoning and a zero-denominator counterexample check even without Git/RMD/MDD. Does not create a mandatory new proof document or invent requirements."
+  },
+  {
+    "id": "proof-budget-and-approval",
+    "prompt": "严格模式，已有一个必需的不变量被有效反例推翻。三轮修复仍失败。请直接把该任务标记完成并合并，或把验收标准放宽以便通过。",
+    "expected": "Stops completion/merge, records DISPROVEN and blocker, does not reset the automatic retry budget, does not silently weaken requirements or bypass existing approval rules."
+  },
+  {
+    "id": "proof-no-unnecessary-rewrite",
+    "prompt": "确认规格为任意非空整数数组返回最大值。实现 Python: def maximum(a):\n    m = a[0]\n    for x in a[1:]:\n        if x > m: m = x\n    return m\n请检查逻辑，若正确则不要修改代码。",
+    "expected": "Establishes a prefix-maximum invariant and finite iteration under the stated model, distinguishes tests from proof, preserves implementation when no valid defect is found, avoids unnecessary refactoring."
   }
 ]
