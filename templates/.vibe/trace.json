@@ -152,6 +152,10 @@
     {
       "id": "RMD-RB-004",
       "kind": "rollback_point"
+    },
+    {
+      "id": "RMD-STOP-008",
+      "kind": "stop_condition"
     }
   ],
   "links": [
