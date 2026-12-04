@@ -35,11 +35,10 @@
 
 ## Material Proof Obligations (when applicable)
 
-| ID | Claim / Source IDs | Assumptions / Dependencies | Code / Reviewed Revision | Argument or Counterexample | Status | Related Tests |
-| --- | --- | --- | --- | --- | --- | --- |
-| MDD-PO-001 | | | | | NOT_REVIEWED | |
+| ID | Claim / Source IDs | Required / Advisory | Assumptions / Dependencies | Code / Reviewed Revision | Argument | Open Counterexamples | Conclusion | Freshness | Related Tests |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
-Use the proof-guided implementation rules in SKILL.md. Remove the example row if no material obligation applies. Mark affected arguments STALE when their dependencies change; link material obligations through TRACE.
+Create a row only for a real obligation, assign an MDD-PO ID, and add its source/dependency links to both TRACE representations. Review source coverage and record exclusions. Follow SKILL.md §6.1 for conclusions, freshness and counterexample retention.
 
 ## Data Structures
 
