@@ -37,7 +37,7 @@ Beginner name: Build Path.
 
 ## Correctness Review (for non-trivial tasks)
 
-Record affected proof IDs, source coverage, final-candidate review result, unresolved gaps, and repair/test results per task. Persist repair issue/obligation IDs, attempts used, limit, and blocker; resume the same budget across sessions or related tasks. Use the Correctness Gate in SKILL.md §6.1 before completion or merge.
+Record affected proof IDs, source coverage, final-candidate review result, unresolved gaps, and repair/test results per task. Persist repair issue/obligation IDs, attempts used, limit, per-round resource budget, and blocker; resume the same budget across sessions or related tasks. Use the Correctness Gate in SKILL.md §6.1 before completion or merge.
 
 ## 🔴 Git Checkpoints
 
@@ -77,7 +77,7 @@ Merge only after tests/checks and the Correctness Gate (SKILL.md §6.1) pass and
 | RMD-STOP-005 | tests/checks fail before commit or merge | fix or route back to MDD/TDD |
 | RMD-STOP-006 | secret or local-only file appears in git diff | remove from git and update `.gitignore` |
 | RMD-STOP-007 | first push, merge, deletion, or overwrite is needed | stop for explicit approval |
-| RMD-STOP-008 | Correctness Gate fails or repair budget exhausted | stop completion/merge; follow SKILL.md §6.1 |
+| RMD-STOP-008 | Correctness Gate fails or unresolved issue exhausts repair budget | stop completion/merge; follow SKILL.md §6.1 |
 
 ## Rollback Points
 
