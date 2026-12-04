@@ -33,6 +33,10 @@
 | --- | --- | --- | --- |
 | TDD-TEST-004 | ADD-COUP-001 |  |  |
 
+## Correctness Review (simple mode, when applicable)
+
+When MDD is omitted, record material proof obligations here (TDD-PO-xxx), including source IDs, assumptions, dependencies, code/revision, argument or counterexample, status, and linked tests. Keep the record proportional to risk. Use the regression test table for tests derived from counterexamples; test results do not establish proof status.
+
 ## Deferred Tests
 
 | ID | Reason Deferred | Risk | Revisit Trigger |
