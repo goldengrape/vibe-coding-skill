@@ -230,6 +230,12 @@
       "relation": "reviewed_by",
       "target": "RMD-PR-001",
       "note": "remote workflow uses a PR when available"
+    },
+    {
+      "source": "RMD-TASK-001",
+      "relation": "guarded_by",
+      "target": "RMD-STOP-008",
+      "note": "Correctness Gate for completed tasks"
     }
   ]
 }
