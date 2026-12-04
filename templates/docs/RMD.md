@@ -33,7 +33,11 @@ Beginner name: Build Path.
 
 | ID | Task | Depends On | Inputs | Outputs | Test / Check Command | Branch | Done When |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| RMD-TASK-001 |  |  | URD/ADD/MDD/TDD IDs |  | `uv run pytest` | `feat/rmd-task-001-short-name` | tests pass / docs updated / commit created |
+| RMD-TASK-001 |  |  | URD/ADD/MDD/TDD IDs |  | `uv run pytest` | `feat/rmd-task-001-short-name` | tests pass / correctness gate passes / docs updated / commit created |
+
+## Correctness Review (for non-trivial tasks)
+
+Record affected proof IDs, review status, unresolved gaps, and counterexample-driven repair/test results per task. Use the proof-guided implementation rules in SKILL.md. Do not mark a task done or merge it while a mandatory property is disproven or a material proof gap blocks safe delivery.
 
 ## 🔴 Git Checkpoints
 
