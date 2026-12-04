@@ -4,7 +4,7 @@ Use this when a user changes a requirement, design decision, module, interface, 
 
 1. Identify the source item changed.
 2. Locate downstream items in `docs/TRACE.md` and `.vibe/trace.json`.
-3. Update the smallest necessary document set.
+3. Update the smallest necessary document set. Invalidate proof freshness transitively and retain open counterexamples; re-review affected obligations under SKILL.md §6.1.
 4. Update affected OKF concept pages.
 5. Record the change in `docs/CHANGELOG.md`.
 6. Run Ockham check.
